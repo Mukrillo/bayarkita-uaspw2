@@ -1,0 +1,226 @@
+/* ==========================================================================
+   BayarKita - Pastel Fintech Custom Styles & Print Media Queries
+   ========================================================================== */
+
+:root {
+  --bg-main: #fdfbf7;
+  --bg-card: #ffffff;
+  --bg-soft: #f5f0ff;
+  --text-main: #2d3142;
+  --text-muted: #6b7280;
+  --pastel-mint: #a8e6cf;
+  --pastel-mint-dark: #4db6ac;
+  --pastel-lavender: #d4c1ec;
+  --pastel-peach: #ffd3b6;
+  --pastel-pink: #ffaaa5;
+  --pastel-sky: #bde0fe;
+  --border-soft: #ede9fe;
+}
+
+html.dark {
+  --bg-main: #181824;
+  --bg-card: #222232;
+  --bg-soft: #2b2b3f;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-soft: #36364f;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Nunito', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Soft Pastel Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4c1ec;
+  border-radius: 9999px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #4b4b6a;
+}
+
+/* Pastel Card & Glass Effects */
+.pastel-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  box-shadow: 0 8px 24px -6px rgba(167, 139, 250, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pastel-card:hover {
+  box-shadow: 0 12px 28px -6px rgba(167, 139, 250, 0.18);
+}
+
+/* Cute Gradient Banners */
+.pastel-hero-gradient {
+  background: linear-gradient(135deg, #a8e6cf 0%, #bde0fe 50%, #e2cfea 100%);
+}
+html.dark .pastel-hero-gradient {
+  background: linear-gradient(135deg, #2d5a4c 0%, #2b4c6f 50%, #4b3869 100%);
+}
+
+.pastel-promo-gradient {
+  background: linear-gradient(120deg, #ffd3b6 0%, #ffaaa5 50%, #e2cfea 100%);
+}
+html.dark .pastel-promo-gradient {
+  background: linear-gradient(120deg, #6e4532 0%, #6b3438 50%, #4b3869 100%);
+}
+
+/* Smooth View Transitions */
+.view-section {
+  animation: fadeSlideUp 0.28s ease-out;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Toast Notification Animation */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Active Nav Item */
+.nav-item.active {
+  background: linear-gradient(135deg, #c7f2e3 0%, #d8eefe 100%);
+  color: #1e3a5f;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(168, 230, 207, 0.35);
+}
+
+html.dark .nav-item.active {
+  background: linear-gradient(135deg, #2f6b58 0%, #2d5175 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Payment Method & Provider Selection Cards */
+.selectable-card {
+  cursor: pointer;
+  border: 2px solid var(--border-soft);
+  transition: all 0.2s ease;
+}
+.selectable-card:hover {
+  border-color: #b8b8ff;
+  transform: translateY(-2px);
+}
+.selectable-card.selected {
+  border-color: #5ec2a6;
+  background-color: #eefcf7;
+  box-shadow: 0 0 0 3px rgba(94, 194, 166, 0.2);
+}
+html.dark .selectable-card.selected {
+  border-color: #5ec2a6;
+  background-color: rgba(94, 194, 166, 0.14);
+}
+
+/* Print Styles for Struk / Receipt */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #receipt-printable,
+  #receipt-printable * {
+    visibility: visible !important;
+  }
+  #receipt-printable {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    margin: 0 auto !important;
+    padding: 24px !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: 1px dashed #9ca3af !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Collapsible Desktop Sidebar Animation */
+@media (min-width: 1024px) {
+  #desktop-sidebar {
+    width: 18rem; /* 288px */
+    transition: width 0.24s cubic-bezier(0.25, 0.1, 0.25, 1);
+    will-change: width;
+  }
+  #main-wrapper {
+    padding-left: 18rem;
+    transition: padding-left 0.24s cubic-bezier(0.25, 0.1, 0.25, 1);
+    will-change: padding-left;
+  }
+
+  body.sidebar-collapsed #desktop-sidebar {
+    width: 5.25rem; /* 84px */
+  }
+  body.sidebar-collapsed #main-wrapper {
+    padding-left: 5.25rem;
+  }
+
+  .sidebar-label {
+    transition: opacity 0.16s ease;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  body.sidebar-collapsed .sidebar-label {
+    opacity: 0;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    pointer-events: none;
+  }
+
+  body.sidebar-collapsed #desktop-sidebar .nav-item,
+  body.sidebar-collapsed #desktop-sidebar .sidebar-brand-wrap,
+  body.sidebar-collapsed #desktop-sidebar .sidebar-user-card {
+    gap: 0;
+  }
+
+  body.sidebar-collapsed #desktop-sidebar .sidebar-section-title {
+    opacity: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #sidebar-toggle-icon {
+    transition: transform 0.24s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  body.sidebar-collapsed #sidebar-toggle-icon {
+    transform: rotate(180deg);
+  }
+}
