@@ -1,7 +1,7 @@
 # BayarKita — Aplikasi Pembayaran Tagihan & Pengisian Pulsa
 
 > **Repository GitHub:** [https://github.com/Mukrillo/bayarkita-uaspw2](https://github.com/Mukrillo/bayarkita-uaspw2)  
-> **Nama / NIM:** Muhammad Fikri Rahmatulloh (`231011401081`)
+> **Nama / NIM:** Muhammad Fikri Rahmatulloh (`231011401081` — NIM Ganjil, Fokus Desktop)
 
 **BayarKita** adalah aplikasi web frontend (*client-side SPA*) bertema **pastel** yang mensimulasikan proses pembayaran berbagai tagihan rutin masyarakat Indonesia, cicilan biaya kuliah (SPP), serta pengisian pulsa dan paket data. Aplikasi ini dibuat untuk memenuhi tugas **Pemrograman Web 2**.
 
