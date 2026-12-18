@@ -751,9 +751,9 @@ function renderSppTable() {
         </td>
         <td class="py-3 px-2 font-semibold">${idx + 1}</td>
         <td class="py-3 px-2 font-medium">${item.desc}</td>
-        <td class="py-3 px-2 text-right font-bold">${formatRupiah(item.amount)}</td>
-        <td class="py-3 pl-2 text-center">
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${isPaid ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"}">
+        <td class="py-3 px-2 text-right font-bold whitespace-nowrap">${formatRupiah(item.amount)}</td>
+        <td class="py-3 pl-2 text-center whitespace-nowrap">
+          <span class="inline-block whitespace-nowrap text-[11px] font-bold px-2.5 py-1 rounded-full ${isPaid ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"}">
             ${isPaid ? "Lunas" : "Belum Lunas"}
           </span>
         </td>
